@@ -1,0 +1,333 @@
+﻿
+        <Window x:Class="demo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:demo"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="604" Width="991">
+            <Grid Background="AliceBlue">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 
+            HOME GRID
+            This grid serves as the main landing page  of the application.
+            It contains a logo for AI , a welcome message to greet users,
+            and a navigation button to proceed to the next section.
+            Currently hidden by default.
+        -->
+                <Grid x:Name="home_grid" Visibility="Visible">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+
+                    </Grid.RowDefinitions>
+
+                    <!-- Logo -->
+                    <Image 
+                Source="/logo.png" 
+                Height="200"
+                Width="300"
+                Grid.Row="1"
+                Margin="0,20,0,10"
+                HorizontalAlignment="Center"
+                   />
+                    <!-- welcome message-->
+                    <TextBlock Grid.Row="2"
+                Text="Welcome to securebuddy, click proceed button to continue"
+                FontFamily="Arial Rounded MT Bold"
+                TextAlignment="Center"
+                HorizontalAlignment="Center"
+                Margin="0,10,0,10"
+                
+                />
+
+                    <!-- button to continue-->
+                    <Button Grid.Row="3"
+                  Height="40"
+                  Width="300"
+                  Content="Proceed"
+                   Click="proceed"
+                 HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+             />
+
+                </Grid>
+
+                <!-- 
+            USERNAME GRID
+            This grid is for prompting the user for username.
+            It contains a logo for AI, a textbox for users to enter their name,
+            and a submit button to save the username.
+            Hidden .
+        -->
+                <Grid x:Name="username_grid" Visibility="Hidden">
+
+
+                    <!-- Logo -->
+                    <Image 
+                Source="/logo.png" 
+                Height="200"
+                Width="300"
+                Margin="0,0,0,200"
+                   />
+                    <!-- Hint message-->
+                    <TextBlock
+                Text="Enter username"
+                Height="20"
+                Width="270"
+                TextAlignment="Justify"
+                Margin="0,30,0,0"
+                FontFamily="Arial Rounded MT Bold"
+                />
+
+                    <!-- Enter/Prompt username-->
+                    <TextBox
+                Height="40"
+                Width="270"
+                TextAlignment="Center"
+                Margin="0,100,0,0"
+                FontFamily="Arial Rounded MT Bold"
+                x:Name="usernames_input"
+                />
+
+                    <!-- error message-->
+                    <TextBlock
+         Text="please enter username to continue..."
+         Height="20"
+         Width="270"
+         TextAlignment="Justify"
+         Margin="0,180,0,0"
+         Foreground="Purple"
+         FontFamily="Arial Rounded MT Bold"
+         />
+
+                    <!-- button to submit name-->
+                    <Button 
+        Height="40"
+        Width="270"
+        Margin="0,250,0,0"
+        Content="submit username"
+        Click="submit_name"
+        />
+
+                </Grid>
+
+                <!-- 
+            CHAT GRID
+            This grid handles all messaging and conversation-related features of the application.
+            It contains a ListView to display chat messages, a textbox for typing questions,
+            and a submit button to send the question to the chat.
+            Starting in a hidden state.
+        -->
+
+                <!-- Main application page, initially hidden -->
+                <Grid x:Name="MainPage" Visibility="Hidden" Background="AliceBlue">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT SIDE: CHAT AREA -->
+                    <Grid Grid.Column="0" x:Name="chat_page" Background="AliceBlue">
+
+                        <ListView x:Name="chats"
+                  Margin="10,10,10,80"
+                  Background="AliceBlue"
+                  />
+
+                        <TextBox x:Name="question"
+                 Height="50"
+                 Margin="10,0,10,20"
+                 VerticalAlignment="Bottom"
+                 Background="AliceBlue"
+                         />
+
+                        <Button Content="Ask"
+                Click="send"
+                Width="100"
+                Height="40"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Right"
+                Margin="0,0,20,20"/>
+
+                    </Grid>
+
+                    <!-- RIGHT SIDE MENU / TOOLS -->
+                    <Grid Grid.Column="1" Background="Gray">
+
+                        <StackPanel Margin="10">
+
+                            <TextBlock Text="Menu"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,10,0,20"/>
+
+                            <Button Content="Chats" Click="chatting" Height="40" Margin="0,5"/>
+                            <Button Content="Tasks" Click="reminders" Height="40" Margin="0,5"/>
+                            <Button Content="History" Click="history" Height="40" Margin="0,5"/>
+                            <Button Content="Game" Click="game" Height="40" Margin="0,5"/>
+                            <Button Content="Exit" Click="exit" Height="40" Margin="0,20,0,0"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </Grid>
+
+                <Grid>
+
+                    <!-- Reminders page -->
+                    <Grid Margin="0,0,205,0"
+            x:Name="reminderPage"
+            Visibility="Hidden" Background="AliceBlue">
+
+                        <!-- ListView showing reminders, double-click to mark done or delete -->
+                        <ListView Margin="20,10,27,87"
+                    MouseDoubleClick="remind_append_MouseDoubleClick"
+                    x:Name="view_tasks" />
+
+                        <!-- Instructions for reminders page -->
+                        <TextBlock Text="All the task will be listed above with their status of done or due, if not then double click to mark done and double click to delete or remove once done."
+                     TextAlignment="Center"
+                     Margin="20,368,14,36"
+                     TextWrapping="Wrap"
+                     Foreground="OrangeRed" />
+                    </Grid>
+
+
+                    <!-- History page -->
+                    <Grid Margin="0,0,205,0"
+            x:Name="HistoryPage"
+            Visibility="Hidden" Background="AliceBlue">
+
+                        <!-- ListView to show user's interest history -->
+                        <ListView Margin="20,10,27,87"
+                    MouseDoubleClick="remind_append_MouseDoubleClick"
+                    x:Name="history_append" />
+
+                        <!-- Instructions for history page -->
+                        <TextBlock Text="If no history listed then try to add some from the chats , by saying 'im interest then mention your interest there, thank you.'"
+                     TextAlignment="Center"
+                     Margin="20,368,14,36"
+                     TextWrapping="Wrap"
+                     Foreground="OrangeRed" />
+                    </Grid>
+
+                    <!-- Activity log page -->
+                    <Grid Margin="0,0,205,0"
+            x:Name="LogPage"
+            Visibility="Hidden"
+            Background="AliceBlue">
+
+                        <!-- ListView showing all app activities -->
+                        <ListView Margin="20,10,27,87"
+                    MouseDoubleClick="remind_append_MouseDoubleClick"
+                    x:Name="log_append" />
+
+                        <!-- Instructions for activity log -->
+                        <TextBlock Text="All the activities that happens here on the app will be showed here based on what you do or doing."
+                     TextAlignment="Center"
+                     Margin="20,368,14,36"
+                     TextWrapping="Wrap"
+                     Foreground="OrangeRed" />
+                    </Grid>
+
+                    <!-- Game page for quiz -->
+                    <Grid Margin="0,0,205,0"
+            x:Name="gamePage"
+            Visibility="Hidden" Background="AliceBlue">
+
+                        <!-- Quiz game content -->
+                        <Grid Height="390px"
+                x:Name="quizGame_page"
+                Visibility="Visible"
+                Margin="10,30,10,30">
+
+                            <!-- Question text -->
+                            <TextBlock Height="50px"
+                         Width="300px"
+                         Text="Question" 
+                         Foreground="SkyBlue" 
+                         TextAlignment="Center"
+                         FontSize="20px"
+                         x:Name="question_asked"
+                         Margin="0,0,0,210" />
+
+                            <!-- Four option buttons for answers -->
+                            <Button Height="40px"
+                      Width="300px"
+                      Background="Gray"
+                      Content=""
+                      Foreground="white"
+                      FontSize="10px"
+                      Margin="0,0,330,120"
+                      x:Name="optionButtonOne"
+                      Click="optionSelected" />
+
+                            <Button Height="40px"
+                      Width="300px"
+                      Background="Gray"
+                      Content=""
+                      Foreground="white"
+                      FontSize="10px"
+                      Margin="330,0,0,120"
+                      x:Name="optionButtonTwo"
+                      Click="optionSelected" />
+
+                            <Button Height="40px"
+                      Width="300px"
+                      Background="Gray"
+                      Content=""
+                      Foreground="white"
+                      FontSize="10px"
+                      Margin="0,0,330,0"
+                      x:Name="optionButtonThree"
+                      Click="optionSelected" />
+
+                            <Button Height="40px"
+                      Width="300px"
+                      Background="Gray"
+                      Content=""
+                      Foreground="white"
+                      FontSize="10px"
+                      Margin="330,0,0,0"
+                      x:Name="optionButtonFour"
+                      Click="optionSelected" />
+
+                            <!-- Button to submit the answer -->
+                            <Button Height="40px"
+                      Width="100px"
+                      Background="Green"
+                      Content="Answer"
+                      Foreground="white" 
+                      HorizontalContentAlignment="Center"
+                      Margin="0,140,0,0"
+                      Click="answerButton" />
+
+                            <!-- Display for current score -->
+                            <TextBlock Height="60px"
+                         Width="100px"
+                         Text="Score" 
+                         Foreground="Gray" 
+                         TextAlignment="Center"
+                         FontSize="20px"
+                         Margin="-2,6,477,324"
+                         x:Name="score_count" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <!-- End of main cover grid -->
+
+
+            </Grid>
+        </Window>
+
+    </Grid>
+</Window>
